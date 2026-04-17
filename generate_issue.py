@@ -483,7 +483,7 @@ def main():
     send_pushover(
         f"📡 Morning Pulse — {datetime.now().strftime('%b %d')}",
         f"{len(data['stories'])} stories: {top}",
-        url="https://morning-pulse-xi.vercel.app/",
+        url="https://morning-pulse-eta.vercel.app/",
     )
     print("Pushover sent!")
 
