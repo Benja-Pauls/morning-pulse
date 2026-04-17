@@ -24,6 +24,7 @@ elif Path(".env").exists():
     load_dotenv()
 
 import requests as req
+import re
 
 # ═══════════════════════════════════════════════════════════════
 # CONFIGURATION — customize these for your interests
@@ -113,6 +114,7 @@ SOURCE: [the publication or website name, e.g. "TechCrunch", "The Verge", "Reute
 SOURCE_URL: [a plausible URL for the story — must be a real domain like techcrunch.com, theverge.com, etc.]
 IMPACT: [HIGH / MEDIUM / LOW — how much this affects the tech industry]
 FEATURED: [YES if this is the #1 story of the day, NO for all others. Only ONE story should be YES.]
+IMAGE_QUERY: [2-3 word search query for a relevant stock photo, e.g. "robot arm", "server room", "rocket launch", "cybersecurity lock", "DNA strand", "startup office"]
 
 Also provide these two special sections:
 
@@ -150,13 +152,23 @@ def parse_stories(text):
     big_picture = ""
     quote = None
 
-    # Parse big picture
+    # Parse big picture — stop at any known section marker
     if "BIG_PICTURE:" in text:
         bp_start = text.index("BIG_PICTURE:") + len("BIG_PICTURE:")
-        bp_end = text.find("\nSTORY:", bp_start) if "\nSTORY:" in text[bp_start:] else text.find("\nQUOTE_OF_THE_DAY:", bp_start)
-        if bp_end == -1:
-            bp_end = bp_start + 500
-        big_picture = text[bp_start:bp_end].strip().strip("*")
+        # Find the earliest next section
+        markers = ["STORY:", "QUOTE_OF_THE_DAY:", "QUOTE:", "ATTRIBUTION:", "CONTEXT:"]
+        bp_end = len(text)
+        for marker in markers:
+            idx = text.find("\n" + marker, bp_start)
+            if idx == -1:
+                idx = text.find("\n**" + marker, bp_start)  # handle **MARKER: format
+            if idx != -1 and idx < bp_end:
+                bp_end = idx
+        big_picture = text[bp_start:bp_end].strip().strip("*").strip()
+        # Remove any stray field labels that leaked in
+        for marker in markers:
+            if marker in big_picture:
+                big_picture = big_picture[:big_picture.index(marker)].strip()
 
     # Parse quote
     if "QUOTE_OF_THE_DAY:" in text:
@@ -194,8 +206,10 @@ def parse_stories(text):
                 story["impact"] = line[7:].strip().upper().strip("*")
             elif line.startswith("FEATURED:"):
                 story["featured"] = "YES" in line.upper()
+            elif line.startswith("IMAGE_QUERY:"):
+                story["image_query"] = line[12:].strip().strip('"').strip("*")
             elif story.get("summary") and not any(line.upper().startswith(k) for k in
-                    ["CATEGORY:", "HEADLINE:", "SOURCE:", "SOURCE_URL:", "IMPACT:", "FEATURED:", "STORY:", "BIG_PICTURE:", "QUOTE"]):
+                    ["CATEGORY:", "HEADLINE:", "SOURCE:", "SOURCE_URL:", "IMPACT:", "FEATURED:", "IMAGE_QUERY:", "STORY:", "BIG_PICTURE:", "QUOTE"]):
                 story["summary"] += " " + line
 
         if story.get("headline"):
@@ -230,8 +244,16 @@ def render_html(data):
         icon = meta["icon"]
         impact_color = {"HIGH": "#ef4444", "MEDIUM": "#f59e0b", "LOW": "#6b7280"}.get(story.get("impact", "MEDIUM"), "#6b7280")
 
+        # Image for HIGH impact stories
+        img_query = story.get("image_query", "technology").replace(" ", ",")
+        img_html = ""
+        if story.get("impact") == "HIGH" and img_query:
+            img_url = f"https://source.unsplash.com/featured/600x300/?{img_query}"
+            img_html = f'<div style="margin:-24px -24px 16px; border-radius:16px 16px 0 0; overflow:hidden; height:160px; background:linear-gradient(135deg, {color}20, {color}08);"><img src="{img_url}" style="width:100%; height:100%; object-fit:cover; opacity:0.8;" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>'
+
         story_cards += f'''
     <div class="story-card fade-section" style="animation-delay: {0.1 * (i + 2)}s;">
+      {img_html}
       <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
         <span style="background:{color}20; color:{color}; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">{icon} {cat}</span>
         <span style="background:{impact_color}15; color:{impact_color}; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">{story.get("impact", "MEDIUM")}</span>
@@ -251,8 +273,15 @@ def render_html(data):
     if featured:
         f_cat = featured.get("category", "AI").upper()
         f_meta = TOPIC_META.get(f_cat, {"color": "#6366f1", "icon": "📰"})
+        f_img_query = featured.get("image_query", "technology").replace(" ", ",")
+        f_img_url = f"https://source.unsplash.com/featured/800x400/?{f_img_query}"
         featured_html = f'''
-    <div style="background:linear-gradient(135deg, {f_meta["color"]}15, {f_meta["color"]}05); border:1px solid {f_meta["color"]}30; border-radius:20px; padding:32px; margin-bottom:32px;" class="fade-section" style="animation-delay:0.2s;">
+    <div style="background:linear-gradient(135deg, {f_meta["color"]}15, {f_meta["color"]}05); border:1px solid {f_meta["color"]}30; border-radius:20px; overflow:hidden; margin-bottom:32px;" class="fade-section" style="animation-delay:0.2s;">
+      <div style="height:200px; overflow:hidden; position:relative;">
+        <img src="{f_img_url}" style="width:100%; height:100%; object-fit:cover; opacity:0.6;" loading="lazy" onerror="this.parentElement.style.display='none'">
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, {f_meta["color"]}30, transparent);"></div>
+      </div>
+      <div style="padding:28px 32px;">
       <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
         <span style="background:{f_meta["color"]}; color:#fff; font-size:0.7rem; font-weight:700; padding:5px 12px; border-radius:4px; letter-spacing:2px;">⭐ TOP STORY</span>
         <span style="color:{f_meta["color"]}; font-size:0.7rem; font-weight:700; letter-spacing:1.5px;">{f_meta["icon"]} {f_cat}</span>
@@ -260,6 +289,7 @@ def render_html(data):
       <h2 style="font-family:'Fraunces',serif; font-size:clamp(1.5rem,4vw,2.2rem); font-weight:900; color:#fff; line-height:1.2; margin-bottom:16px;">{featured["headline"]}</h2>
       <p style="color:#b0b8c8; line-height:1.8; font-size:1.05rem; margin-bottom:14px;">{featured["summary"]}</p>
       <a href="{featured.get("source_url", "#")}" style="color:{f_meta["color"]}; font-size:0.85rem; text-decoration:none; font-weight:600;">{featured.get("source", "Source")} →</a>
+      </div>
     </div>'''
 
     # Quote card
