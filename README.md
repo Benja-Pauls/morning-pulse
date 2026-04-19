@@ -1,34 +1,42 @@
 <p align="center">
-  <img src="./assets/logo.png" alt="Morning Pulse" width="400">
+  <img src="./assets/logo.png" alt="Daily Pulse" width="400">
 </p>
 
 <p align="center">
-  <strong>AI-curated daily tech magazine from Twitter/X — delivered to your phone every morning.</strong><br>
-  Claude Opus reads the internet, curates the top stories, writes editorial summaries, and renders a beautiful magazine.
+  <strong>A framework for AI-powered daily magazines — pick a template or build your own in 20 lines.</strong><br>
+  Claude Opus curates, writes, and renders editorial-style HTML briefings delivered to your phone.
 </p>
 
 <p align="center">
-  <a href="https://github.com/Benja-Pauls/morning-pulse/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="MIT License"></a>
-  <a href="https://github.com/Benja-Pauls/morning-pulse/stargazers"><img src="https://img.shields.io/github/stars/Benja-Pauls/morning-pulse?style=for-the-badge&color=yellow" alt="Stars"></a>
+  <a href="https://github.com/Benja-Pauls/daily-pulse/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com/Benja-Pauls/daily-pulse/stargazers"><img src="https://img.shields.io/github/stars/Benja-Pauls/daily-pulse?style=for-the-badge&color=yellow" alt="Stars"></a>
   <a href="https://vercel.com"><img src="https://img.shields.io/badge/deployed%20on-Vercel-black?style=for-the-badge&logo=vercel" alt="Vercel"></a>
   <a href="https://claude.ai/code"><img src="https://img.shields.io/badge/powered%20by-Claude%20Opus-blueviolet?style=for-the-badge" alt="Claude Opus"></a>
 </p>
 
 <p align="center">
   <a href="#-quick-start">Quick Start</a> · 
-  <a href="#-customize-your-feed">Customize</a> · 
-  <a href="#-how-it-works">How It Works</a> · 
+  <a href="#-templates">Templates</a> · 
+  <a href="#-build-your-own">Build Your Own</a> · 
   <a href="#-deploy">Deploy</a> · 
   <a href="#-contributing">Contributing</a>
 </p>
 
 ---
 
-## What is Morning Pulse?
+## What is Daily Pulse?
 
-Morning Pulse generates a daily editorial-style tech magazine powered by Claude Opus. It curates 8-12 stories across your chosen topics, writes editorial summaries, pulls in relevant images, and renders everything as a beautiful dark-themed HTML magazine — then deploys it to Vercel and sends you a push notification.
+Daily Pulse is a framework for generating beautiful, editorial-style daily magazines powered by Claude Opus. Pick from built-in templates or create your own — each one curates content, writes editorial analysis, and renders a magazine-quality HTML page.
 
-Think of it as your personal **Techmeme + Morning Brew**, generated fresh 3x per day, covering exactly what you care about.
+**Ships with templates for:**
+
+| Template | What it covers | Command |
+|----------|---------------|---------|
+| 📡 **Tech News** | AI, dev tools, open source, startups, security, science | `python generate.py tech-news` |
+| 📊 **Portfolio** | Investment analysis, SEC filings, whale tracking, tax planning | [Portfolio Pulse](https://github.com/Benja-Pauls/portfolio-pulse) |
+| 🪙 **Crypto** | Bitcoin, DeFi, NFTs, L2s, regulation, token launches | `python generate.py crypto` |
+
+Each template is ~200 lines of Python that defines what to curate and how to render it. The framework handles everything else: Opus API calls, HTML rendering, PIN auth, Vercel deploy, and push notifications.
 
 ---
 
@@ -36,216 +44,201 @@ Think of it as your personal **Techmeme + Morning Brew**, generated fresh 3x per
 
 ```bash
 # Clone
-git clone https://github.com/Benja-Pauls/morning-pulse.git
-cd morning-pulse
+git clone https://github.com/Benja-Pauls/daily-pulse.git
+cd daily-pulse
 
 # Install (only 3 dependencies)
 pip install anthropic requests python-dotenv
 
 # Configure
 cp .env.example .env
-# Edit .env — add your Anthropic API key (required)
-# Optionally add Pushover keys for phone notifications
+# Add your ANTHROPIC_API_KEY
 
-# Generate your first issue
-python generate_issue.py
+# List available templates
+python generate.py --list
+
+# Generate a tech news magazine
+python generate.py tech-news
 
 # Open it
 open issues/$(date +%Y-%m-%d).html
 ```
 
-That's it. Your first magazine is ready.
-
 ---
 
-## 🎯 Customize Your Feed
+## 📰 Templates
 
-Morning Pulse is designed to cover **your** interests. Open `generate_issue.py` and edit the `TOPICS` list at the top:
+### Tech News (`tech-news`)
+
+AI-curated daily tech digest with 8-12 stories across configurable topics.
+
+```bash
+python generate.py tech-news
+```
+
+**Customize topics** — edit `templates/tech-news/config.py`:
 
 ```python
-# ═══════════════════════════════════════════════════════════
-# CONFIGURATION — customize these for your interests
-# ═══════════════════════════════════════════════════════════
-
 TOPICS = [
-    "AI and machine learning breakthroughs and product launches",
-    "Developer tools, frameworks, and programming languages",
+    "AI and machine learning breakthroughs",
+    "Developer tools and frameworks",
     "Open source projects trending on GitHub",
-    "Tech startup funding rounds, launches, and acquisitions",
-    "Privacy, cybersecurity, and tech regulation",
+    "Tech startup funding and launches",
+    "Privacy, cybersecurity, and regulation",
     "Science, space, and weird tech",
 ]
 ```
 
-**Change these to anything:**
+**Change it to anything:**
 
 ```python
-# Example: Crypto-focused feed
-TOPICS = [
-    "Bitcoin and cryptocurrency price movements and regulation",
-    "DeFi protocol launches and exploits",
-    "NFT and digital art marketplace news",
-    "Blockchain infrastructure and L2 scaling",
-]
-
-# Example: Startup founder feed  
+# Startup founder feed
 TOPICS = [
     "Y Combinator and accelerator news",
     "Series A and B funding rounds",
     "Product Hunt top launches",
-    "Founder interviews and startup postmortems",
     "SaaS metrics and growth strategies",
 ]
 
-# Example: Science and research
+# Science-only feed
 TOPICS = [
     "Physics and astronomy breakthroughs",
     "Biotech and gene therapy advances",
     "Climate tech and renewable energy",
-    "Neuroscience and brain-computer interfaces",
-    "Space exploration missions and launches",
+    "Space exploration missions",
 ]
 ```
 
-### Category Colors & Icons
+### Portfolio (`portfolio`)
 
-You can also customize the visual treatment per category:
+Daily investment analysis with SEC EDGAR filings, whale tracking, recession probability, and tax-aware recommendations. Full version at [Portfolio Pulse](https://github.com/Benja-Pauls/portfolio-pulse) with 60+ CLI commands.
 
-```python
-TOPIC_META = {
-    "AI": {"color": "#6366f1", "icon": "🤖"},
-    "DEV TOOLS": {"color": "#10b981", "icon": "🔧"},
-    "OPEN SOURCE": {"color": "#f59e0b", "icon": "📦"},
-    "STARTUPS": {"color": "#8b5cf6", "icon": "🚀"},
-    "SECURITY": {"color": "#ef4444", "icon": "🔒"},
-    "SCIENCE": {"color": "#06b6d4", "icon": "🔬"},
-}
-```
+### Crypto (`crypto`)
 
-Just make sure the category names in `TOPIC_META` match what the AI returns in its `CATEGORY:` field. The AI is instructed to use these categories, and you can add/remove as needed.
+Bitcoin, DeFi, NFTs, L2 infrastructure, regulation, and token launches.
 
 ---
 
-## ⚙️ How It Works
+## 🛠 Build Your Own
 
-```
-generate_issue.py
-  │
-  ├── 1. Send TOPICS to Claude Opus API
-  │      "Curate 8-12 stories across these categories..."
-  │
-  ├── 2. Opus returns structured stories
-  │      Each with: category, headline, summary, source, impact, image query
-  │
-  ├── 3. Parse into structured data
-  │      Featured story, regular stories, quote of the day, big picture
-  │
-  ├── 4. Fetch images from Unsplash
-  │      Keyword-matched stock photos for featured + high-impact stories
-  │
-  ├── 5. Render editorial HTML
-  │      Fraunces + Inter typography, dark theme, fade animations
-  │
-  └── 6. Deploy + notify
-       Save to Vercel, send Pushover notification
+Create a new template in ~20 lines:
+
+```bash
+mkdir templates/my-topic
 ```
 
-### What the magazine includes:
+Create `templates/my-topic/config.py`:
 
-| Section | Description |
-|---------|-------------|
-| **The Big Picture** | Editor's thesis — what's the narrative thread today? |
-| **Top Story** | Featured card with hero image and extended summary |
-| **Quote of the Day** | Notable quote from a tech leader with context |
-| **Story Cards** | 8-12 stories with category badges, impact levels, images, source links |
-| **Category Pills** | Visual breakdown of today's story mix |
+```python
+"""My Topic — one-line description.
+DESCRIPTION = "My custom daily digest"
+"""
+import sys
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+from core.opus import call_opus
+from core.renderer import render_page
+
+TITLE = "My Pulse"
+SUBTITLE = "Today's Briefing"
+ACCENT_COLOR = "#10b981"
+
+TOPICS = [
+    "Topic 1 you care about",
+    "Topic 2 you care about",
+]
+
+def generate(issue_date):
+    topics = "\n".join(f"- {t}" for t in TOPICS)
+    raw = call_opus(
+        f"Curate 8 stories for today across: {topics}. "
+        f"Format: STORY: / HEADLINE: / SUMMARY: / SOURCE: / IMPACT:"
+    )
+
+    # Parse + render (copy full parse logic from tech-news/config.py)
+    sections = f"<div class='section'><p style='color:#e5e5e5;'>{raw}</p></div>"
+    return render_page(TITLE, SUBTITLE, ACCENT_COLOR, sections)
+```
+
+Run it:
+
+```bash
+python generate.py my-topic
+```
 
 ---
 
 ## 🚢 Deploy
 
-### Vercel (recommended)
+### Vercel
 
 ```bash
-npm i -g vercel
-vercel login
+npm i -g vercel && vercel login
 vercel deploy --prod
 
 # Add PIN protection
 vercel env add PORTFOLIO_PIN production
-# Enter your desired PIN when prompted
 ```
 
-Your magazine is now at `https://your-project.vercel.app/` with PIN auth.
-
-### Automated delivery (macOS cron)
+### Automated delivery (cron)
 
 ```bash
-# Generate + deploy 3x/day (8:30am, 12pm, 5pm Central)
-crontab -e
-# Add:
-30 13 * * 1-5 cd /path/to/morning-pulse && python generate_issue.py && vercel deploy --prod
-0  17 * * 1-5 cd /path/to/morning-pulse && python generate_issue.py && vercel deploy --prod
-0  22 * * 1-5 cd /path/to/morning-pulse && python generate_issue.py && vercel deploy --prod
+# 3x/day on weekdays (times in UTC — adjust for your timezone)
+30 13 * * 1-5 cd /path/to/daily-pulse && python generate.py tech-news && vercel deploy --prod
+0  17 * * 1-5 cd /path/to/daily-pulse && python generate.py tech-news && vercel deploy --prod
+0  22 * * 1-5 cd /path/to/daily-pulse && python generate.py tech-news && vercel deploy --prod
 ```
 
-### Pushover notifications
+### Push notifications
 
-1. Get [Pushover](https://pushover.net/) ($5 one-time app purchase)
-2. Create an application at pushover.net
-3. Add to `.env`:
-   ```
-   PUSHOVER_USER_KEY=your_user_key
-   PUSHOVER_API_TOKEN=your_app_token
-   ```
-
-You'll get a push notification with a "Read Full Edition" button linking to your Vercel deployment.
+[Pushover](https://pushover.net/) ($5 one-time) — add to `.env`:
+```
+PUSHOVER_USER_KEY=your_key
+PUSHOVER_API_TOKEN=your_token
+```
 
 ---
 
 ## 🏗 Architecture
 
 ```
-morning-pulse/
-├── generate_issue.py    # Story curation + HTML rendering (the entire app)
-├── api/login.js         # Vercel serverless PIN auth
-├── vercel.json          # Vercel config
-├── .env.example         # Environment variable template
-├── issues/              # Generated HTML (local archive, gitignored)
-├── public/              # Vercel deploy target (gitignored)
-├── assets/              # Logo and static images
-└── README.md
+daily-pulse/
+├── generate.py              # Entry point — picks template, runs generation
+├── core/
+│   ├── renderer.py          # Shared HTML magazine template
+│   ├── opus.py              # Claude Opus API wrapper
+│   └── notify.py            # Pushover + iMessage notifications
+├── templates/
+│   ├── tech-news/config.py  # 📡 Tech news digest
+│   ├── portfolio/config.py  # 📊 Investment analysis
+│   └── crypto/config.py     # 🪙 Crypto market digest
+├── api/login.js             # Vercel serverless PIN auth
+├── vercel.json
+└── assets/
 ```
 
-### Requirements
-
-| Dependency | Purpose |
-|------------|---------|
-| `anthropic` | Claude Opus API for story curation |
-| `requests` | Pushover notifications |
-| `python-dotenv` | Environment variable loading |
-
-That's it — 3 pip packages. No database, no framework, no build step.
+**Dependencies:** `anthropic`, `requests`, `python-dotenv` — that's it.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions welcome! Some ideas:
+We welcome new templates! See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-- **Twitter/X API integration** — pull from actual tweet data instead of AI knowledge
-- **RSS feed support** — aggregate from Hacker News, TechCrunch, etc.
-- **Multiple editions** — morning, midday, evening with different focus
-- **Theme customization** — light mode, accent color picker
-- **Email delivery** — SMTP/SendGrid alternative to Pushover
-- **Archive browser** — navigate past issues with prev/next
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+**Template ideas:**
+- 🏋️ Fitness & health news
+- 🎮 Gaming industry
+- 📐 Design & UX trends
+- 🏠 Real estate market
+- 🌍 Geopolitics
+- 🔬 Academic papers (arXiv digest)
 
 ---
 
 ## 📄 License
 
-MIT — use it, fork it, make money with it.
+MIT — use it, fork it, build your own media empire.
 
 Built with [Claude Code](https://claude.ai/code). Powered by [Claude Opus](https://anthropic.com).

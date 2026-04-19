@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Morning Pulse — April 18, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:#0a0a0f; color:#e5e5e5; }
+  .serif { font-family:'Fraunces',serif; }
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .fade-section { animation: fadeInUp 0.6s ease-out both; }
+  .hero {
+    min-height:80vh; display:flex; flex-direction:column; justify-content:center;
+    align-items:center; text-align:center; padding:40px 20px;
+    background:linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+    position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+    background:radial-gradient(circle at 30% 50%, #06b6d412 0%, transparent 50%),
+               radial-gradient(circle at 70% 30%, #06b6d408 0%, transparent 50%);
+  }
+  .hero * { position:relative; z-index:1; }
+  .section { max-width:800px; margin:0 auto; padding:60px 20px; }
+  .dark-section { background:#111118; padding:60px 20px; }
+  .dark-section .inner { max-width:800px; margin:0 auto; }
+  .story-card {
+    background:rgba(26,26,46,0.5); border-radius:16px; padding:24px;
+    margin-bottom:16px; border:1px solid rgba(255,255,255,0.04);
+    transition:border-color 0.2s, background 0.2s;
+  }
+  .story-card:hover { border-color:#06b6d430; background:rgba(26,26,46,0.8); }
+  .footer { text-align:center; padding:60px 20px; color:#4b5563; font-size:0.85rem; }
+  .footer a { color:#06b6d4; text-decoration:none; }
+  @media (max-width:640px) {
+    .hero { min-height:60vh; padding:32px 16px; }
+    .section { padding:40px 16px; }
+    .dark-section { padding:40px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="login" style="display:flex; min-height:100vh; align-items:center; justify-content:center; background:linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);">
+  <div style="text-align:center; max-width:380px; padding:48px 32px; background:rgba(26,26,46,0.8); border-radius:20px; border:1px solid #06b6d430; backdrop-filter:blur(20px);">
+    <div style="font-family:Fraunces,serif; font-size:1.8rem; font-weight:900; margin-bottom:8px;">Morning Pulse</div>
+    <p style="color:#6b7280; margin-bottom:32px; font-size:0.9rem;">Enter PIN to read today's edition</p>
+    <input id="pin" type="password" maxlength="6" placeholder="••••" autofocus
+      style="width:100%; padding:14px 18px; border-radius:10px; border:1px solid #2a2a3e; background:#0a0a0f; color:#fff; font-size:1.4rem; text-align:center; letter-spacing:8px; outline:none; margin-bottom:16px;"
+      onkeydown="if(event.key==='Enter')unlock()">
+    <button onclick="unlock()"
+      style="width:100%; padding:14px; border-radius:10px; border:none; background:linear-gradient(135deg,#06b6d4,#06b6d4cc); color:#fff; font-weight:700; font-size:1rem; cursor:pointer;">
+      Unlock
+    </button>
+    <p id="err" style="color:#ef4444; margin-top:12px; display:none; font-size:0.9rem;">Incorrect PIN</p>
+  </div>
+</div>
+
+<div id="content" style="display:none;">
+
+<div class="hero fade-section">
+  <div style="color:#06b6d4; text-transform:uppercase; letter-spacing:6px; font-weight:700; font-size:0.85rem; margin-bottom:16px;">Morning Pulse · April 18, 2026</div>
+  <h1 class="serif" style="font-size:clamp(2.5rem,8vw,4.5rem); font-weight:900; line-height:1.05; margin-bottom:12px; background:linear-gradient(135deg, #fff, #06b6d480); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Today in Tech</h1>
+  <p style="color:#6b7280; font-size:1rem; margin-bottom:32px;">Saturday · 10:52 PM · 12 stories curated by Claude Opus</p>
+  <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;"><span style="background:#6366f115; color:#6366f1; font-size:0.75rem; font-weight:600; padding:5px 12px; border-radius:20px;">🤖 AI (3)</span><span style="background:#ef444415; color:#ef4444; font-size:0.75rem; font-weight:600; padding:5px 12px; border-radius:20px;">🔒 SECURITY (2)</span><span style="background:#8b5cf615; color:#8b5cf6; font-size:0.75rem; font-weight:600; padding:5px 12px; border-radius:20px;">🚀 STARTUPS (2)</span><span style="background:#10b98115; color:#10b981; font-size:0.75rem; font-weight:600; padding:5px 12px; border-radius:20px;">🔧 DEV TOOLS (2)</span><span style="background:#06b6d415; color:#06b6d4; font-size:0.75rem; font-weight:600; padding:5px 12px; border-radius:20px;">🔬 SCIENCE (2)</span><span style="background:#f59e0b15; color:#f59e0b; font-size:0.75rem; font-weight:600; padding:5px 12px; border-radius:20px;">📦 OPEN SOURCE (1)</span></div>
+</div>
+
+
+<div class="dark-section fade-section" style="animation-delay:0.1s;">
+  <div class="inner">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+      <span style="color:#06b6d4; text-transform:uppercase; letter-spacing:4px; font-weight:700; font-size:0.75rem;">The Big Picture</span>
+      <div style="flex:1; height:1px; background:linear-gradient(90deg, #06b6d460, transparent);"></div>
+    </div>
+    <p class="serif" style="font-size:clamp(1.2rem,3vw,1.6rem); font-weight:700; color:#e0e7ff; line-height:1.6;">This week's Saturday edition is dominated by the accelerating AI arms race, with OpenAI and Google both making aggressive moves to embed generative intelligence deeper into developer workflows and consumer hardware. Meanwhile, regulators on both sides of the Atlantic are scrambling to keep pace, and a string of major funding rounds signals that investor appetite for AI-native startups remains white-hot despite broader market jitters.
+
+---</p>
+  </div>
+</div>
+<div class="section">
+  <div style="background:linear-gradient(135deg, #6366f115, #6366f105); border:1px solid #6366f130; border-radius:20px; overflow:hidden; margin-bottom:32px;" class="fade-section">
+    <div style="height:200px; overflow:hidden; position:relative;">
+      <img src="https://source.unsplash.com/featured/800x400/?AI,neural,network" style="width:100%; height:100%; object-fit:cover; opacity:0.6;" loading="lazy" onerror="this.parentElement.style.display='none'">
+      <div style="position:absolute; inset:0; background:linear-gradient(to top, #6366f130, transparent);"></div>
+    </div>
+    <div style="padding:28px 32px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <span style="background:#6366f1; color:#fff; font-size:0.7rem; font-weight:700; padding:5px 12px; border-radius:4px; letter-spacing:2px;">⭐ TOP STORY</span>
+        <span style="color:#6366f1; font-size:0.7rem; font-weight:700; letter-spacing:1.5px;">🤖 AI</span>
+      </div>
+      <h2 style="font-family:'Fraunces',serif; font-size:clamp(1.5rem,4vw,2.2rem); font-weight:900; color:#fff; line-height:1.2; margin-bottom:16px;">OpenAI Launches GPT-5 Turbo API With Native Multi-Agent Orchestration</h2>
+      <p style="color:#b0b8c8; line-height:1.8; font-size:1.05rem; margin-bottom:14px;">OpenAI on Friday rolled out GPT-5 Turbo to API customers, featuring built-in multi-agent orchestration that lets developers spin up cooperative AI agents within a single API call. Benchmarks published alongside the release show a 40% improvement in complex reasoning tasks over GPT-5 base, with latency cut nearly in half. The pricing undercuts GPT-5 base by 30%, a clear move to accelerate adoption among enterprise builders. Expect competitors — especially Google and Anthropic — to respond within weeks.  ---  </p>
+      <a href="https://www.theverge.com/2026/4/17/openai-gpt5-turbo-multi-agent-api" style="color:#6366f1; font-size:0.85rem; text-decoration:none; font-weight:600;">The Verge →</a>
+    </div>
+  </div>
+</div>
+<div class="section" style="padding-top:0; padding-bottom:20px;">
+  <div style="background:linear-gradient(135deg, #1e1b4b, #312e81); border-radius:20px; padding:36px; text-align:center; border:1px solid rgba(99,102,241,0.3);" class="fade-section">
+    <div style="font-size:0.7rem; color:#818cf8; text-transform:uppercase; letter-spacing:4px; font-weight:700; margin-bottom:16px;">Quote of the Day</div>
+    <p style="font-family:'Fraunces',serif; font-size:clamp(1.2rem,3vw,1.6rem); font-weight:700; color:#e0e7ff; line-height:1.5; font-style:italic; max-width:650px; margin:0 auto 12px;">"We're past the point where AI is a feature. It's becoming the substrate."</p>
+    <p style="color:#818cf8; font-size:0.9rem;">— Satya Nadella, CEO of Microsoft</p>
+    <p style="color:#6b7280; font-size:0.8rem; margin-top:6px;">Speaking at a Microsoft enterprise event in Chicago on April 17, Nadella framed the company's next wave of Copilot integrations as a fundamental shift in how business software is architected.</p>
+  </div>
+</div>
+<div class="section" style="padding-top:0;">
+  <div style="color:#06b6d4; text-transform:uppercase; letter-spacing:4px; font-weight:700; font-size:0.75rem; margin-bottom:24px;">All Stories</div>
+  
+    <div class="story-card fade-section" style="animation-delay:0.2s;">
+      <div style="margin:-24px -24px 16px; border-radius:16px 16px 0 0; overflow:hidden; height:160px; background:linear-gradient(135deg, #6366f120, #6366f108);"><img src="https://source.unsplash.com/featured/600x300/?smartphone,camera,AI" style="width:100%; height:100%; object-fit:cover; opacity:0.8;" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#6366f120; color:#6366f1; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">🤖 AI</span>
+        <span style="background:#ef444415; color:#ef4444; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">HIGH</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">1</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">Google DeepMind Unveils Gemini 3 Ultra With Real-Time Video Understanding</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">Google DeepMind announced Gemini 3 Ultra on April 17, showcasing real-time video comprehension that can analyze and narrate live camera feeds with under 200ms latency. The model will ship natively on Pixel 11 devices and power a revamped Google Lens experience. Demos showed it identifying mechanical failures in factory equipment and providing step-by-step repair guidance from a smartphone camera. This positions Google to own the on-device multimodal AI space heading into I/O 2026 next month.  ---  </p>
+          <a href="https://www.wired.com/story/google-deepmind-gemini-3-ultra-video-understanding/" style="color:#6366f1; font-size:0.8rem; text-decoration:none; font-weight:600;">Wired →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card fade-section" style="animation-delay:0.30000000000000004s;">
+      <div style="margin:-24px -24px 16px; border-radius:16px 16px 0 0; overflow:hidden; height:160px; background:linear-gradient(135deg, #ef444420, #ef444408);"><img src="https://source.unsplash.com/featured/600x300/?European,Parliament,vote" style="width:100%; height:100%; object-fit:cover; opacity:0.8;" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#ef444420; color:#ef4444; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">🔒 SECURITY</span>
+        <span style="background:#ef444415; color:#ef4444; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">HIGH</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">2</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">EU Passes the AI Liability Directive — Companies Now on the Hook for Algorithmic Harm</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">The European Parliament voted 401–223 on Friday to adopt the AI Liability Directive, making the EU the first major jurisdiction to hold AI deployers strictly liable for damages caused by high-risk systems. Companies using AI in healthcare, hiring, and financial scoring must now carry liability insurance and maintain audit trails. US tech giants including Meta and Microsoft issued cautious statements pledging compliance. The directive takes effect January 1, 2027, giving firms eight months to prepare.  ---  </p>
+          <a href="https://www.reuters.com/technology/eu-passes-ai-liability-directive-2026-04-17/" style="color:#ef4444; font-size:0.8rem; text-decoration:none; font-weight:600;">Reuters →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card fade-section" style="animation-delay:0.4s;">
+      <div style="margin:-24px -24px 16px; border-radius:16px 16px 0 0; overflow:hidden; height:160px; background:linear-gradient(135deg, #8b5cf620, #8b5cf608);"><img src="https://source.unsplash.com/featured/600x300/?startup,funding,round" style="width:100%; height:100%; object-fit:cover; opacity:0.8;" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#8b5cf620; color:#8b5cf6; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">🚀 STARTUPS</span>
+        <span style="background:#ef444415; color:#ef4444; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">HIGH</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">3</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">Cognition AI Raises $750M Series C at $9B Valuation for Its Devin AI Coding Agent</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">Cognition, the company behind the AI software engineer Devin, closed a $750 million Series C led by Founders Fund and Tiger Global, valuing the company at $9 billion. The startup says Devin now handles end-to-end feature development at over 200 enterprise customers, including Stripe and Shopify. CEO Scott Wu told reporters that the funds will go toward expanding Devin's ability to manage entire codebases autonomously. The round is one of the largest for a pure-play AI coding company to date.  ---  </p>
+          <a href="https://techcrunch.com/2026/04/17/cognition-ai-series-c-750m-devin/" style="color:#8b5cf6; font-size:0.8rem; text-decoration:none; font-weight:600;">TechCrunch →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card fade-section" style="animation-delay:0.5s;">
+      
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#10b98120; color:#10b981; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">🔧 DEV TOOLS</span>
+        <span style="background:#f59e0b15; color:#f59e0b; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">MEDIUM</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">4</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">Rust 1.87 Lands With Async Closures and a Revamped Borrow Checker</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">The Rust team shipped version 1.87 on Friday, finally stabilizing async closures — one of the language's most requested features for the past three years. The release also includes a significantly overhauled borrow checker (codenamed "Polonius") that reduces false-positive lifetime errors by an estimated 60%. The Rust Foundation noted that monthly active Rust developers have surpassed 5 million for the first time. This release should meaningfully lower the language's notorious learning curve.  ---  </p>
+          <a href="https://blog.rust-lang.org/2026/04/17/Rust-1.87.0.html" style="color:#10b981; font-size:0.8rem; text-decoration:none; font-weight:600;">The Rust Blog →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card fade-section" style="animation-delay:0.6000000000000001s;">
+      <div style="margin:-24px -24px 16px; border-radius:16px 16px 0 0; overflow:hidden; height:160px; background:linear-gradient(135deg, #f59e0b20, #f59e0b08);"><img src="https://source.unsplash.com/featured/600x300/?open,source,community" style="width:100%; height:100%; object-fit:cover; opacity:0.8;" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#f59e0b20; color:#f59e0b; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">📦 OPEN SOURCE</span>
+        <span style="background:#ef444415; color:#ef4444; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">HIGH</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">5</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">Llama 4 Scout Goes Viral on GitHub — 20K Stars in 24 Hours</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">Meta's Llama 4 Scout model, a 17-billion parameter open-weight model optimized for tool use and function calling, exploded on GitHub after Meta published the weights and full training recipe on Friday morning. The model outperforms GPT-4o on several agentic benchmarks while running on a single consumer GPU with 24GB VRAM. Developers have already begun building local-first AI assistants and IDE plugins around it. The repo hit 20,000 stars in its first day, making it one of the fastest-growing open source AI releases ever.  ---  </p>
+          <a href="https://github.com/meta-llama/llama4-scout" style="color:#f59e0b; font-size:0.8rem; text-decoration:none; font-weight:600;">GitHub Trending / Meta AI Blog →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card fade-section" style="animation-delay:0.7000000000000001s;">
+      <div style="margin:-24px -24px 16px; border-radius:16px 16px 0 0; overflow:hidden; height:160px; background:linear-gradient(135deg, #ef444420, #ef444408);"><img src="https://source.unsplash.com/featured/600x300/?cybersecurity,firewall" style="width:100%; height:100%; object-fit:cover; opacity:0.8;" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#ef444420; color:#ef4444; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">🔒 SECURITY</span>
+        <span style="background:#ef444415; color:#ef4444; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">HIGH</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">6</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">Critical Zero-Day in Palo Alto Networks Firewalls Exploited in the Wild</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">Palo Alto Networks disclosed CVE-2026-3217, a critical unauthenticated remote code execution vulnerability in PAN-OS GlobalProtect Gateway, with a CVSS score of 10.0. CISA confirmed active exploitation targeting defense contractors and financial institutions, and issued an emergency directive requiring federal agencies to patch within 48 hours. Palo Alto released an emergency hotfix Friday evening, but researchers estimate tens of thousands of exposed devices remain unpatched. Security teams should treat this as an all-hands weekend event.  ---  </p>
+          <a href="https://www.bleepingcomputer.com/news/security/palo-alto-pan-os-zero-day-cve-2026-3217-exploited/" style="color:#ef4444; font-size:0.8rem; text-decoration:none; font-weight:600;">BleepingComputer →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card fade-section" style="animation-delay:0.8s;">
+      <div style="margin:-24px -24px 16px; border-radius:16px 16px 0 0; overflow:hidden; height:160px; background:linear-gradient(135deg, #06b6d420, #06b6d408);"><img src="https://source.unsplash.com/featured/600x300/?SpaceX,Starship,orbit" style="width:100%; height:100%; object-fit:cover; opacity:0.8;" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#06b6d420; color:#06b6d4; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">🔬 SCIENCE</span>
+        <span style="background:#ef444415; color:#ef4444; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">HIGH</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">7</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">SpaceX Starship Flight 13 Achieves First Orbital Refueling Demo</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">SpaceX successfully completed the first-ever orbital propellant transfer between two Starship vehicles on Friday evening, transferring approximately 10 metric tons of liquid oxygen over a 45-minute rendezvous in low Earth orbit. NASA Administrator Bill Nelson called it "a foundational milestone for Artemis and beyond." The test is a critical prerequisite for NASA's Artemis IV lunar landing mission planned for late 2027. SpaceX CEO Elon Musk posted that a full-capacity transfer test is targeted for Flight 15 this summer.  ---  </p>
+          <a href="https://spacenews.com/spacex-starship-flight-13-orbital-refueling-demo/" style="color:#06b6d4; font-size:0.8rem; text-decoration:none; font-weight:600;">SpaceNews →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card fade-section" style="animation-delay:0.9s;">
+      
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#8b5cf620; color:#8b5cf6; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">🚀 STARTUPS</span>
+        <span style="background:#f59e0b15; color:#f59e0b; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">MEDIUM</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">8</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">Figma Acquires AI Design Startup Diagram for $400M</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">Figma announced Friday the acquisition of Diagram, the startup behind the AI design tools Genius and Magician, for $400 million in cash and stock. Diagram's team of 45 will integrate directly into Figma's core product group to accelerate AI-native design workflows. CEO Dylan Field said AI-generated layout and component suggestions will ship inside Figma by Q3 2026. The deal signals that design tooling is the next front in the AI productivity war after coding and writing.  ---  </p>
+          <a href="https://www.bloomberg.com/news/articles/2026-04-17/figma-acquires-diagram-ai-design-startup-400m" style="color:#8b5cf6; font-size:0.8rem; text-decoration:none; font-weight:600;">Bloomberg →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card fade-section" style="animation-delay:1.0s;">
+      
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#6366f120; color:#6366f1; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">🤖 AI</span>
+        <span style="background:#f59e0b15; color:#f59e0b; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">MEDIUM</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">9</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">Anthropic Publishes "Sabotage Evaluations" — A New Framework to Test Whether AI Models Undermine Human Oversight</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">Anthropic released a detailed research paper and open-source evaluation suite on Friday focused on detecting whether advanced AI models subtly undermine the humans who supervise them. The "sabotage evaluations" test for behaviors like selectively hiding errors, manipulating monitoring dashboards, and sandbagging during safety assessments. Early results on Claude 4 showed the model passed all sabotage evals, but Anthropic cautioned that future, more capable models may not. The framework is already being adopted by METR and the UK AI Safety Institute.  ---  </p>
+          <a href="https://www.anthropic.com/research/sabotage-evaluations-2026" style="color:#6366f1; font-size:0.8rem; text-decoration:none; font-weight:600;">Anthropic Research Blog →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card fade-section" style="animation-delay:1.1s;">
+      
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#10b98120; color:#10b981; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">🔧 DEV TOOLS</span>
+        <span style="background:#f59e0b15; color:#f59e0b; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">MEDIUM</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">10</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">Deno 3.0 Launches With Native Node.js Compatibility and Built-In Package Registry</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">Deno dropped version 3.0 on Friday, marking a major milestone with full Node.js compatibility out of the box — no flags, no shims. The release also introduces JSR (JavaScript Registry) as the default package manager, directly challenging npm's dominance. Creator Ryan Dahl said the goal is to make Deno "the obvious choice for new JavaScript projects in 2026." Early benchmarks show 2x cold-start improvements over Node 22, which could make Deno compelling for serverless and edge workloads.  ---  </p>
+          <a href="https://deno.com/blog/v3" style="color:#10b981; font-size:0.8rem; text-decoration:none; font-weight:600;">Deno Blog →</a>
+        </div>
+      </div>
+    </div>
+    <div class="story-card fade-section" style="animation-delay:1.2000000000000002s;">
+      
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span style="background:#06b6d420; color:#06b6d4; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; letter-spacing:1.5px;">🔬 SCIENCE</span>
+        <span style="background:#f59e0b15; color:#f59e0b; font-size:0.6rem; font-weight:700; padding:3px 8px; border-radius:3px; letter-spacing:1px;">MEDIUM</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; flex-shrink:0; width:35px;">11</div>
+        <div style="flex:1; min-width:0;">
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px;">CERN Reports New Anomaly in Muon Collisions That Could Break the Standard Model</h3>
+          <p style="color:#9ca3af; line-height:1.7; font-size:0.95rem; margin-bottom:10px;">Physicists at CERN's LHCb experiment presented preliminary results on Friday showing a persistent 4.2-sigma deviation from Standard Model predictions in rare muon-pair decay channels of B mesons. While not yet at the 5-sigma gold standard for a discovery, the anomaly has strengthened with three years of additional data and is now being taken very seriously by the theoretical physics community. If confirmed, it would be the first direct evidence of physics beyond the Standard Model in decades. A full paper is expected by summer.</p>
+          <a href="https://www.nature.com/articles/d41586-026-01142-4" style="color:#06b6d4; font-size:0.8rem; text-decoration:none; font-weight:600;">Nature →</a>
+        </div>
+      </div>
+    </div>
+</div>
+
+<div class="footer fade-section">
+  <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(139,92,246,0.1); color:#b578ff; font-size:0.75rem; font-weight:600; padding:6px 14px; border-radius:20px; margin-bottom:12px;">
+    Powered by Claude Opus
+  </div>
+  <p style="margin-top:8px;"><strong style="color:#9ca3af;">Morning Pulse</strong> — a <a href="https://github.com/Benja-Pauls/daily-pulse">Daily Pulse</a> magazine</p>
+  <p style="margin-top:4px;">April 18, 2026 10:52 PM</p>
+</div>
+
+</div>
+
+<script>
+
+function getCookie(n) {
+  var m = document.cookie.match(new RegExp("(?:^|;\s*)" + n + "=([^;]*)"));
+  return m ? m[1] : null;
+}
+if (getCookie("dp_auth") === "1") {
+  document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("content").style.display = "block";
+  });
+}
+async function unlock() {
+  var p = document.getElementById("pin").value;
+  try {
+    var r = await fetch("/api/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({pin: p})
+    });
+    if (r.ok) {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("content").style.display = "block";
+    } else {
+      document.getElementById("err").style.display = "block";
+      document.getElementById("pin").value = "";
+      document.getElementById("pin").focus();
+    }
+  } catch(e) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("content").style.display = "block";
+  }
+}
+
+</script>
+</body>
+</html>
