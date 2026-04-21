@@ -3,10 +3,13 @@
 DESCRIPTION = "AI-curated daily tech news magazine from Claude Opus"
 """
 
+import json
 import os
 import sys
 from datetime import datetime
 from pathlib import Path
+
+import requests
 
 # Add parent dirs to path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
@@ -43,10 +46,53 @@ TOPIC_META = {
 }
 
 
+def _fetch_polymarket_tech():
+    """Fetch tech-relevant prediction markets from Polymarket."""
+    try:
+        resp = requests.get(
+            "https://gamma-api.polymarket.com/events?active=true&closed=false&limit=100&order=volume&ascending=false",
+            timeout=15,
+        )
+        if not resp.ok:
+            return ""
+        keywords = ["ai", "openai", "anthropic", "microsoft", "google", "apple",
+                     "bitcoin", "crypto", "ipo", "spacex", "tesla"]
+        lines = []
+        for event in resp.json():
+            title = event.get("title", "")
+            if not any(kw in title.lower() for kw in keywords):
+                continue
+            markets = event.get("markets", [])
+            if not markets:
+                continue
+            top = markets[0]
+            try:
+                prices = json.loads(top.get("outcomePrices", "[]"))
+                prob = float(prices[0]) * 100 if prices else 0
+            except (json.JSONDecodeError, IndexError, ValueError):
+                continue
+            lines.append(f"- {top.get('question', title)}: {prob:.0f}% Yes")
+            if len(lines) >= 8:
+                break
+        return "\n".join(lines)
+    except Exception:
+        return ""
+
+
 def gather_stories():
     """Ask Claude Opus to curate today's stories."""
     topics_list = "\n".join(f"- {t}" for t in TOPICS)
     today = datetime.now().strftime("%A, %B %d, %Y")
+
+    polymarket_data = _fetch_polymarket_tech()
+    polymarket_section = ""
+    if polymarket_data:
+        polymarket_section = f"""
+
+Also check prediction markets — here are current probabilities from Polymarket that may be relevant to today's stories:
+{polymarket_data}
+
+If any of these prediction markets are directly relevant to a story, mention the Polymarket probability in your analysis."""
 
     prompt = f"""You are a senior tech journalist curating today's ({today}) edition of {TITLE}, a daily tech magazine.
 
@@ -76,7 +122,8 @@ QUOTE: [notable quote from a tech leader]
 ATTRIBUTION: [who said it]
 CONTEXT: [one sentence of context]
 
-Rules: Focus on LAST 24 HOURS. Be specific with names, numbers, dates. Write headlines that compel."""
+Rules: Focus on LAST 24 HOURS. Be specific with names, numbers, dates. Write headlines that compel.
+{polymarket_section}"""
 
     return call_opus(prompt)
 
